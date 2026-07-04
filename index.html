@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BBP Production Board — mobile_test_20</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="ambient ambient-three"></div>
+    <div class="grain"></div>
+
+    <main class="screen screen-hub is-active" id="hubScreen" aria-label="Project Hub">
+      <header class="hub-header">
+        <div>
+          <p class="eyebrow">BBP</p>
+          <h1>Production Board</h1>
+          <p class="subcopy">Scrollable boards. Glow marks what is ready. Blur marks what is not in focus.</p>
+        </div>
+        <button class="ghost-chip help-chip" id="keyboardHelpBtn" type="button">⌨︎ Keys</button>
+      </header>
+
+      <section class="hub-stage" id="hubStage" aria-label="Saved projects stage">
+        <div class="scroll-glow top"></div>
+        <div class="project-list" id="projectList" tabindex="0" aria-label="Saved projects"></div>
+        <div class="scroll-glow bottom"></div>
+      </section>
+
+      <button class="new-board-btn next-glow" id="newBoardBtn" type="button" aria-label="Create new board">
+        <span class="plus">+</span>
+        <span>New Board</span>
+      </button>
+    </main>
+
+    <main class="screen screen-concept" id="conceptScreen" aria-label="Concept Builder">
+      <header class="concept-header">
+        <button class="icon-btn" id="backToHubBtn" type="button" aria-label="Back to Project Hub">←</button>
+        <div class="concept-title-block">
+          <p class="eyebrow">Concept Builder</p>
+          <h1 id="conceptProjectTitle">Untitled Board</h1>
+        </div>
+        <button class="ghost-chip" id="renameProjectBtn" type="button">Rename</button>
+      </header>
+
+      <section class="concept-progress" aria-label="Concept progress">
+        <div class="progress-track" id="progressTrack"></div>
+        <div class="progress-labels">
+          <span id="sectionCounter">1 / 10</span>
+          <span id="completeCounter">0 complete</span>
+        </div>
+      </section>
+
+      <section class="concept-stage" id="conceptStage">
+        <div class="edge-glow edge-up" id="edgeUp"></div>
+        <div class="edge-glow edge-right" id="edgeRight"></div>
+        <div class="edge-glow edge-down" id="edgeDown"></div>
+
+        <article class="concept-card peek-card prev-card" id="prevCard" aria-hidden="true"></article>
+        <article class="concept-card active-card" id="activeCard"></article>
+        <article class="concept-card peek-card next-card" id="nextCard" aria-hidden="true"></article>
+      </section>
+
+      <nav class="concept-dock" aria-label="Concept controls">
+        <button class="dock-btn" id="prevSectionBtn" type="button">Back ↑</button>
+        <button class="dock-btn primary" id="focusSlotBtn" type="button">Focus Slot</button>
+        <button class="dock-btn" id="nextSectionBtn" type="button">Next ↓</button>
+      </nav>
+    </main>
+
+
+    <main class="screen screen-environment" id="environmentScreen" aria-label="Environment Builder">
+      <header class="concept-header environment-header">
+        <button class="icon-btn" id="backToConceptBtn" type="button" aria-label="Back to Concept Builder">←</button>
+        <div class="concept-title-block">
+          <p class="eyebrow">Environment Builder</p>
+          <h1 id="environmentProjectTitle">Untitled Board</h1>
+        </div>
+        <button class="ghost-chip" id="snapToggleBtn" type="button">Snap On</button>
+      </header>
+
+      <section class="environment-stage" id="environmentStage">
+        <article class="environment-name-card" id="environmentNameCard">
+          <p class="eyebrow">Where does this episode exist?</p>
+          <h2>Environment Name</h2>
+          <p class="env-help">Name the stage before you place people, objects, cameras, and paths.</p>
+          <input class="environment-name-input" id="environmentNameInput" type="text" placeholder="school hallway, bedroom, courtroom, Sneaky Link Uber app..." />
+          <div class="env-card-footer">
+            <span class="glow-dot"></span>
+            <p>Enter saves. Swipe forward to morph into the grid when named.</p>
+          </div>
+        </article>
+
+        <section class="grid-shell" id="gridShell" aria-label="Environment grid">
+          <div class="environment-grid" id="environmentGrid" tabindex="0" aria-label="Dotted environment grid">
+            <div class="grid-title-stack" aria-hidden="true">
+              <div class="grid-watermark" id="gridWatermark">Environment</div>
+              <button class="ghost-chip env-play-btn" id="playEnvironmentBtn" type="button">▶ Play</button>
+            </div>
+            <button class="ghost-chip hidden-add" id="quickAddBtn" type="button" aria-hidden="true" tabindex="-1">+ Add</button>
+            <div class="grid-hint" id="gridHint">Hold empty grid to add. Drag items to stage them.</div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <aside class="options-overlay" id="projectOptions" aria-hidden="true">
+      <div class="option-backdrop" data-close-options></div>
+      <section class="option-card" role="dialog" aria-modal="true" aria-labelledby="optionsTitle">
+        <p class="eyebrow">Project Options</p>
+        <h2 id="optionsTitle">Untitled Board</h2>
+        <input class="rename-input" id="renameInput" type="text" aria-label="Rename project" />
+        <div class="option-grid">
+          <button class="option-btn" id="saveRenameBtn" type="button">Save Rename</button>
+          <button class="option-btn" id="duplicateBtn" type="button">Duplicate</button>
+          <button class="option-btn danger" id="deleteBtn" type="button">Delete</button>
+          <button class="option-btn" data-close-options type="button">Cancel</button>
+        </div>
+      </section>
+    </aside>
+
+    <aside class="slot-overlay" id="slotOverlay" aria-hidden="true">
+      <div class="slot-backdrop" id="slotBackdrop"></div>
+      <section class="slot-prompt" id="slotPrompt" role="dialog" aria-modal="true" aria-labelledby="slotPromptTitle">
+        <div class="prompt-head">
+          <div>
+            <p class="eyebrow" id="slotPromptEyebrow">Prompt</p>
+            <h2 id="slotPromptTitle">Fill slot</h2>
+          </div>
+          <button class="icon-btn tiny" id="closeSlotPrompt" type="button" aria-label="Close prompt">×</button>
+        </div>
+        <p class="formula-preview" id="formulaPreview"></p>
+        <p class="prompt-help" id="promptHelp"></p>
+        <div class="category-row" id="categoryRow"></div>
+        <div class="chip-cloud" id="chipCloud"></div>
+        <div class="custom-row" id="customRow">
+          <input class="custom-input" id="customInput" type="text" placeholder="+ type new..." />
+          <button class="option-btn mini" id="saveCustomBtn" type="button">Save</button>
+        </div>
+        <div class="prompt-foot" id="promptFoot"></div>
+      </section>
+    </aside>
+
+    <aside class="stage-overlay" id="envPromptOverlay" aria-hidden="true">
+      <div class="option-backdrop" id="envPromptBackdrop"></div>
+      <section class="stage-modal env-prompt" role="dialog" aria-modal="true" aria-labelledby="envPromptTitle">
+        <p class="eyebrow" id="envPromptEyebrow">Environment Prompt</p>
+        <h2 id="envPromptTitle">Add to Environment</h2>
+        <p id="envPromptHelp">Choose what you want to place on the grid.</p>
+        <div class="env-choice-row" id="envChoiceRow">
+          <button class="chip-btn env-type is-selected" data-env-type="person" type="button">People</button>
+          <button class="chip-btn env-type" data-env-type="object" type="button">Objects</button>
+          <button class="chip-btn env-type" data-env-type="camera" type="button">Camera</button>
+          <button class="chip-btn env-type" data-env-type="path" type="button">Path</button>
+        </div>
+        <input class="custom-input" id="envItemInput" type="text" placeholder="type name..." />
+        <div class="option-grid">
+          <button class="option-btn" id="saveEnvItemBtn" type="button">Add / Save</button>
+          <button class="option-btn danger" id="deleteEnvItemBtn" type="button">Delete</button>
+          <button class="option-btn" id="closeEnvPromptBtn" type="button">Cancel</button>
+        </div>
+      </section>
+    </aside>
+
+    <aside class="stage-overlay" id="keyOverlay" aria-hidden="true">
+      <div class="stage-modal key-modal">
+        <p class="eyebrow">Keyboard / Gesture Map</p>
+        <h2>One app, touch and keyboard.</h2>
+        <div class="key-grid">
+          <span>↑</span><p>Previous concept section / back</p>
+          <span>↓</span><p>Next concept section / reveal next piece</p>
+          <span>→</span><p>Morph toward Environment when ready</p>
+          <span>←</span><p>Move back / project focus left</p>
+          <span>Enter</span><p>Open focused slot / commit custom text</p>
+          <span>Esc</span><p>Close prompt / blur out</p>
+          <span>Tab</span><p>Move through slots or chips</p>
+          <span>N</span><p>New board</p>
+          <span>R</span><p>Rename selected board</p>
+          <span>D</span><p>Duplicate selected board</p>
+          <span>Delete</span><p>Delete selected board</p>
+        </div>
+        <button class="option-btn" id="closeKeyOverlay" type="button">Close</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
